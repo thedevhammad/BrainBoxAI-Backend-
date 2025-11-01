@@ -1,4 +1,4 @@
-# Epistemy Backend
+# Brain Box AI Backend
 
 Production-ready Node/Express backend for Epistemy with MongoDB persistence and an AI pipeline that turns tutoring transcripts into a structured Teaching Pack.
 
