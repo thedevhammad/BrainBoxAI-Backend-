@@ -1,0 +1,15 @@
+# Node.js/Express
+node_modules/
+.env
+.env.*
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pids/
+.DS_Store
+data/  
+server.js
+# OS generated files
+.DS_Store
+Thumbs.db
