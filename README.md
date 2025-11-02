@@ -1,197 +1,241 @@
-# Brain Box AI Backend
+Brain Box AI Backend
 
-Production-ready Node/Express backend for Epistemy with MongoDB persistence and an AI pipeline that turns tutoring transcripts into a structured Teaching Pack.
+Production-ready Node/Express backend for BrainBoxAI with MongoDB persistence and an AI pipeline that turns tutoring transcripts into a structured Teaching Pack.
 
-## 📚 **Table of Contents**
+📚 Table of Contents
 
-- [Overview](#overview)
-- [AI Pipeline (High-Level Diagram)](#ai-pipeline-high-level-diagram)
-- [Database Diagram](#database-diagram)
-- [Deployment Guide](#-deployment-guide)
-  - [Requirements](#requirements)
-  - [Installation & Setup](#installation--setup)
-  - [API Endpoints](#api-endpoints)
-  - [Testing the API](#testing-the-api)
-  - [Production Deployment](#production-deployment)
-  - [Troubleshooting](#troubleshooting)
-  - [Performance Optimization](#performance-optimization)
-  - [Security Considerations](#security-considerations)
+Overview
 
-## Overview
+AI Pipeline (High-Level Diagram)
 
-Welcome to **Epistemy** - an intelligent tutoring platform that transforms raw video sessions into structured, AI-powered learning experiences. Let me tell you the story of how our backend orchestrates this magical transformation.
+Database Diagram
 
-### 🎯 **The Epistemy Vision**
+Deployment Guide
 
-Epistemy is more than just a tutoring platform - it's an AI-powered learning ecosystem that bridges the gap between live tutoring sessions and structured, personalized learning materials. Our backend serves as the intelligent brain that processes, analyzes, and transforms every tutoring interaction into actionable insights.
+Requirements
 
-### 🚀 **The Complete Learning Journey**
+Installation & Setup
 
-#### **1. The Session Creation Saga**
-The journey begins when a **tutor** creates a new session in the system. They provide:
-- Session title and description
-- Student assignment (optional)
-- Session pricing (if they want to monetize their expertise)
-- Calendly integration for seamless booking
+API Endpoints
 
-#### **2. The Transcript Upload Adventure**
+Testing the API
+
+Production Deployment
+
+Troubleshooting
+
+Performance Optimization
+
+Security Considerations
+
+Overview
+
+Welcome to BrainBoxAI — an intelligent tutoring platform that transforms raw video sessions into structured, AI-powered learning experiences. Let’s explore how our backend orchestrates this seamless transformation.
+
+🎯 The BrainBoxAI Vision
+
+BrainBoxAI is more than just a tutoring platform — it’s an AI-powered learning ecosystem that bridges the gap between live tutoring sessions and structured, personalized learning materials.
+Our backend serves as the intelligent brain that processes, analyzes, and transforms every tutoring interaction into actionable insights.
+
+🚀 The Complete Learning Journey
+1. The Session Creation Saga
+
+The journey begins when a tutor creates a new session in the system. They provide:
+
+Session title and description
+
+Student assignment (optional)
+
+Session pricing (if they want to monetize their expertise)
+
+Calendly integration for seamless booking
+
+2. The Transcript Upload Adventure
+
 Once a tutoring session is completed, the magic begins:
-- **Tutors upload transcript files** (.txt format) containing the session conversation
-- Our system processes these transcripts through a sophisticated **AI pipeline**
-- Each transcript undergoes a complete transformation into structured learning content
 
-#### **3. The AI Pipeline Transformation**
-Our intelligent backend processes transcripts through a **5-stage AI pipeline**:
+Tutors upload transcript files (.txt format) containing the session conversation
 
-**Stage 1: Preprocessing & Language Detection**
-- Cleans and normalizes transcript text
-- Detects language automatically
-- Generates content checksums for integrity
+Our system processes these transcripts through a sophisticated AI pipeline
 
-**Stage 2: Topic Extraction & Organization**
-- Identifies the main subject of the session
-- Breaks down content into logical subtopics
-- Creates learning objectives for each subtopic
+Each transcript undergoes a complete transformation into structured learning content
 
-**Stage 3: Executive Summary Generation**
-- Creates comprehensive session summaries
-- Extracts key learning points
-- Identifies common misconceptions to address
+3. The AI Pipeline Transformation
 
-**Stage 4: Progress Evaluation & Assessment**
-- Compares current session with previous ones
-- Evaluates student progress across multiple dimensions
-- Generates personalized improvement recommendations
-- Creates performance rubrics with evidence-based scoring
+Our intelligent backend processes transcripts through a 5-stage AI pipeline:
 
-**Stage 5: Interactive Quiz Creation**
-- Generates 3-5 progression-aware practice questions
-- Creates multiple-choice questions with explanations
-- Adapts difficulty based on session content
-- Provides immediate feedback and learning reinforcement
+Stage 1: Preprocessing & Language Detection
 
-#### **4. The Student Learning Experience**
+Cleans and normalizes transcript text
+
+Detects language automatically
+
+Generates content checksums for integrity
+
+Stage 2: Topic Extraction & Organization
+
+Identifies the main subject of the session
+
+Breaks down content into logical subtopics
+
+Creates learning objectives for each subtopic
+
+Stage 3: Executive Summary Generation
+
+Creates comprehensive session summaries
+
+Extracts key learning points
+
+Identifies common misconceptions to address
+
+Stage 4: Progress Evaluation & Assessment
+
+Compares current session with previous ones
+
+Evaluates student progress across multiple dimensions
+
+Generates personalized improvement recommendations
+
+Creates performance rubrics with evidence-based scoring
+
+Stage 5: Interactive Quiz Creation
+
+Generates 3–5 progression-aware practice questions
+
+Creates multiple-choice questions with explanations
+
+Adapts difficulty based on session content
+
+Provides immediate feedback and learning reinforcement
+
+4. The Student Learning Experience
+
 Students access their personalized learning materials:
-- **Session Overview**: Complete session summaries and key points
-- **Interactive Quizzes**: Practice questions with immediate feedback
-- **Progress Tracking**: Visual progress indicators and improvement areas
-- **Learning Analytics**: Performance metrics and study recommendations
 
-#### **5. The Booking & Payment Ecosystem**
+Session Overview: Complete session summaries and key points
+
+Interactive Quizzes: Practice questions with immediate feedback
+
+Progress Tracking: Visual progress indicators and improvement areas
+
+Learning Analytics: Performance metrics and study recommendations
+
+5. The Booking & Payment Ecosystem
+
 Our platform seamlessly integrates with external services:
-- **Calendly Integration**: Students can book sessions directly through tutor's Calendly links
-- **Session Pricing**: Tutors set their own rates and monetize their expertise
-- **Payment Tracking**: Built-in payment status management
-- **Session Management**: Complete lifecycle from booking to completion
 
-### 🏗️ **Backend Architecture Highlights**
+Calendly Integration: Students can book sessions directly through tutors’ Calendly links
 
-#### **Core Services**
-- **Tutor Service**: Manages tutor profiles, sessions, and content creation
-- **Student Service**: Handles student access, progress tracking, and quiz attempts
-- **AI Pipeline Service**: Orchestrates the complete content transformation process
-- **File Management**: Handles transcript uploads and document processing
+Session Pricing: Tutors set their own rates and monetize their expertise
 
-#### **Data Models**
-- **User Management**: Separate tutor and student roles with specialized fields
-- **Session Tracking**: Complete session lifecycle with AI-generated content
-- **Progress Analytics**: Student performance tracking and improvement metrics
-- **Quiz Management**: Interactive assessment system with attempt tracking
+Payment Tracking: Built-in payment status management
 
-#### **AI Integration**
-- **LangChain Framework**: Robust AI pipeline orchestration
-- **Groq Compatibility**: High-performance LLM integration
-- **JSON Schema Validation**: Ensures AI output quality and consistency
-- **Error Recovery**: Robust fallback mechanisms for AI processing failures
+Session Management: Complete lifecycle from booking to completion
 
-### 🔄 **The Complete Flow in Action**
+🏗️ Backend Architecture Highlights
+Core Services
 
-1. **Tutor creates session** → System generates unique session ID
-2. **Student books session** → Calendly integration handles scheduling
-3. **Session completion** → Transcript upload triggers AI pipeline
-4. **AI processing** → 5-stage transformation creates learning pack
-5. **Content delivery** → Students access personalized materials
-6. **Learning engagement** → Quiz attempts and progress tracking
-7. **Continuous improvement** → AI learns from student interactions
+Tutor Service: Manages tutor profiles, sessions, and content creation
 
-### 🌟 **What Makes Epistemy Special**
+Student Service: Handles student access, progress tracking, and quiz attempts
 
-- **Intelligent Content Generation**: Every session becomes a structured learning experience
-- **Personalized Learning Paths**: AI adapts content based on individual progress
-- **Seamless Integration**: Calendly, payment, and content management in one platform
-- **Scalable Architecture**: Built to handle multiple tutors and students simultaneously
-- **Quality Assurance**: Robust error handling and content validation
-- **Performance Optimization**: Token management and rate limiting for cost efficiency
+AI Pipeline Service: Orchestrates the complete content transformation process
 
-## AI Pipeline (High-Level Diagram)
+File Management: Handles transcript uploads and document processing
 
-![AI Pipeline](https://res.cloudinary.com/dwakiaafh/image/upload/v1756441896/epistemy_pipeline_sketchflow_v2_fhipzl.png)
+Data Models
 
-### **AI Pipeline Overview**
+User Management: Separate tutor and student roles with specialized fields
 
-The Epistemy AI pipeline transforms raw tutoring transcripts into structured, intelligent learning content through a sophisticated 5-stage process:
+Session Tracking: Complete session lifecycle with AI-generated content
 
-**🔍 Stage 1: Preprocessing & Language Detection**
-- Text cleaning and normalization
-- Automatic language detection
-- Content integrity validation
+Progress Analytics: Student performance tracking and improvement metrics
 
-**📚 Stage 2: Topic Extraction & Organization**
-- Main subject identification
-- Logical subtopic breakdown
-- Learning objective creation
+Quiz Management: Interactive assessment system with attempt tracking
 
-**📝 Stage 3: Executive Summary Generation**
-- Comprehensive session summaries
-- Key learning point extraction
-- Misconception identification
+AI Integration
 
-**📊 Stage 4: Progress Evaluation & Assessment**
-- Multi-session progress comparison
-- Personalized improvement recommendations
-- Evidence-based performance rubrics
+LangChain Framework: Robust AI pipeline orchestration
 
-**🎯 Stage 5: Interactive Quiz Creation**
-- Progression-aware practice questions
-- Multiple-choice format with explanations
-- Adaptive difficulty based on content
+Groq Compatibility: High-performance LLM integration
 
-## Database Diagram
+JSON Schema Validation: Ensures AI output quality and consistency
 
-![Database Diagram](https://res.cloudinary.com/dwakiaafh/image/upload/v1756617058/epistemy_flow_diagram_white_nyoj5d.png)
+Error Recovery: Robust fallback mechanisms for AI processing failures
 
-## 🚀 **Deployment Guide**
+🔄 The Complete Flow in Action
 
-### **Requirements**
+Tutor creates session → System generates unique session ID
 
-- **Node.js**: Version 18 or higher
-- **MongoDB**: Version 6 or higher
-- **npm** or **yarn** package manager
-- **Git** for cloning the repository
+Student books session → Calendly integration handles scheduling
 
-### **Installation & Setup**
+Session completion → Transcript upload triggers AI pipeline
 
-#### **1. Clone the Repository**
-```bash
+AI processing → 5-stage transformation creates learning pack
+
+Content delivery → Students access personalized materials
+
+Learning engagement → Quiz attempts and progress tracking
+
+Continuous improvement → AI learns from student interactions
+
+🌟 What Makes BrainBoxAI Special
+
+Intelligent Content Generation: Every session becomes a structured learning experience
+
+Personalized Learning Paths: AI adapts content based on individual progress
+
+Seamless Integration: Calendly, payment, and content management in one platform
+
+Scalable Architecture: Built to handle multiple tutors and students simultaneously
+
+Quality Assurance: Robust error handling and content validation
+
+Performance Optimization: Token management and rate limiting for cost efficiency
+
+AI Pipeline (High-Level Diagram)
+
+AI Pipeline Overview
+
+The BrainBoxAI pipeline transforms raw tutoring transcripts into structured, intelligent learning content through a sophisticated 5-stage process:
+
+🔍 Stage 1: Preprocessing & Language Detection
+📚 Stage 2: Topic Extraction & Organization
+📝 Stage 3: Executive Summary Generation
+📊 Stage 4: Progress Evaluation & Assessment
+🎯 Stage 5: Interactive Quiz Creation
+
+Database Diagram
+
+🚀 Deployment Guide
+Requirements
+
+Node.js: Version 18 or higher
+
+MongoDB: Version 6 or higher
+
+npm or yarn package manager
+
+Git for cloning the repository
+
+Installation & Setup
+1. Clone the Repository
 git clone <your-repository-url>
-cd Epistemy-Backend
-```
+cd BrainBoxAI-Backend
 
-#### **2. Install Dependencies**
-```bash
+2. Install Dependencies
 npm install
-```
 
-#### **3. Environment Configuration**
-Create a `.env` file in the root directory with the following variables:
+3. Environment Configuration
 
-```env
+Create a .env file in the root directory with the following variables:
+
 # Server Configuration
 PORT=4000
 NODE_ENV=development
 
 # Database Configuration
-MONGODB_URI=mongodb://localhost:27017/epistemy
+MONGODB_URI=mongodb://localhost:27017/brainboxai
 
 # AI/LLM Configuration
 GROQ_API_KEY=gsk_your_groq_api_key_here
@@ -214,65 +258,77 @@ LLM_STEP_PAUSE_MS=200
 
 # Frontend URL (for CORS and sharing)
 FRONTEND_URL=http://localhost:5173
-```
 
-#### **4. Database Setup**
-```bash
+4. Database Setup
 # Start MongoDB (if running locally)
 mongod
 
 # Or use MongoDB Atlas (cloud)
 # Update MONGODB_URI in .env with your Atlas connection string
-```
 
-#### **5. Run the Application**
+5. Run the Application
 
-**Development Mode:**
-```bash
+Development Mode:
+
 npm run dev
-```
 
-**Production Mode:**
-```bash
+
+Production Mode:
+
 npm start
-```
 
-**Build and Run:**
-```bash
+
+Build and Run:
+
 npm run build
 npm start
-```
 
-### **API Endpoints**
+API Endpoints
+Tutor Routes
 
-#### **Tutor Routes**
-- `POST /tutor/signup` - Tutor registration
-- `POST /tutor/login` - Tutor authentication
-- `POST /tutor/session` - Create new session
-- `POST /tutor/process-session` - Upload and process transcript
-- `GET /tutor/sessions/:tutorId` - Get tutor's sessions
-- `GET /tutor/session/:sessionId` - Get specific session
-- `PATCH /tutor/session/:sessionId` - Update session
-- `GET /tutor/students` - List all students
-- `GET /tutor/profile/:tutorId` - Get tutor profile
-- `PATCH /tutor/profile/:tutorId` - Update tutor profile
+POST /tutor/signup - Tutor registration
 
-#### **Student Routes**
-- `POST /student/signup` - Student registration
-- `POST /student/login` - Student authentication
-- `GET /student/sessions/:studentId` - Get student's sessions
-- `GET /student/session/:sessionId` - Get specific session details
-- `POST /student/session/:sessionId/quiz` - Submit quiz attempt
-- `GET /student/session/:sessionId/attempts` - Get quiz attempt history
-- `GET /student/stats/:studentId` - Get student statistics
-- `GET /student/tutors` - List available tutors with Calendly links
+POST /tutor/login - Tutor authentication
 
-### **Testing the API**
+POST /tutor/session - Create new session
 
-#### **Using Postman or cURL**
+POST /tutor/process-session - Upload and process transcript
 
-**1. Test Tutor Signup:**
-```bash
+GET /tutor/sessions/:tutorId - Get tutor's sessions
+
+GET /tutor/session/:sessionId - Get specific session
+
+PATCH /tutor/session/:sessionId - Update session
+
+GET /tutor/students - List all students
+
+GET /tutor/profile/:tutorId - Get tutor profile
+
+PATCH /tutor/profile/:tutorId - Update tutor profile
+
+Student Routes
+
+POST /student/signup - Student registration
+
+POST /student/login - Student authentication
+
+GET /student/sessions/:studentId - Get student's sessions
+
+GET /student/session/:sessionId - Get specific session details
+
+POST /student/session/:sessionId/quiz - Submit quiz attempt
+
+GET /student/session/:sessionId/attempts - Get quiz attempt history
+
+GET /student/stats/:studentId - Get student statistics
+
+GET /student/tutors - List available tutors with Calendly links
+
+Testing the API
+Using Postman or cURL
+
+1. Test Tutor Signup:
+
 curl -X POST http://localhost:4000/tutor/signup \
   -H "Content-Type: application/json" \
   -d '{
@@ -282,10 +338,10 @@ curl -X POST http://localhost:4000/tutor/signup \
     "calendlyUrl": "https://calendly.com/johndoe",
     "sessionPrice": 50
   }'
-```
 
-**2. Test Session Creation:**
-```bash
+
+2. Test Session Creation:
+
 curl -X POST http://localhost:4000/tutor/session \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer YOUR_TOKEN" \
@@ -295,21 +351,16 @@ curl -X POST http://localhost:4000/tutor/session \
     "studentId": "student_id_here",
     "paid": false
   }'
-```
 
-### **Production Deployment**
-
-#### **Environment Variables for Production**
-```env
+Production Deployment
+Environment Variables for Production
 NODE_ENV=production
 PORT=4000
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/epistemy
+MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/brainboxai
 GROQ_API_KEY=your_production_groq_key
 FRONTEND_URL=https://yourdomain.com
-```
 
-#### **Docker Deployment**
-```dockerfile
+Docker Deployment
 FROM node:18-alpine
 WORKDIR /app
 COPY package*.json ./
@@ -317,44 +368,48 @@ RUN npm ci --only=production
 COPY . .
 EXPOSE 4000
 CMD ["npm", "start"]
-```
 
-#### **PM2 Process Management**
-```bash
+PM2 Process Management
 # Install PM2 globally
 npm install -g pm2
 
 # Start the application
-pm2 start npm --name "epistemy-backend" -- start
+pm2 start npm --name "brainboxai-backend" -- start
 
 # Monitor the application
 pm2 monit
 
 # Restart the application
-pm2 restart epistemy-backend
-```
+pm2 restart brainboxai-backend
 
-### **Troubleshooting**
+Troubleshooting
+Common Issues
 
-#### **Common Issues**
+1. MongoDB Connection Error:
 
-**1. MongoDB Connection Error:**
-- Ensure MongoDB is running
-- Check connection string in `.env`
-- Verify network access for cloud databases
+Ensure MongoDB is running
 
-**2. AI Pipeline Failures:**
-- Verify GROQ_API_KEY is valid
-- Check token limits in environment variables
-- Monitor API rate limits
+Check connection string in .env
 
-**3. File Upload Issues:**
-- Ensure proper file format (.txt for transcripts)
-- Check file size limits
-- Verify multer configuration
+Verify network access for cloud databases
 
-#### **Logs and Debugging**
-```bash
+2. AI Pipeline Failures:
+
+Verify GROQ_API_KEY is valid
+
+Check token limits in environment variables
+
+Monitor API rate limits
+
+3. File Upload Issues:
+
+Ensure proper file format (.txt for transcripts)
+
+Check file size limits
+
+Verify multer configuration
+
+Logs and Debugging
 # View application logs
 npm run dev
 
@@ -363,23 +418,27 @@ tail -f /var/log/mongodb/mongod.log
 
 # Monitor API requests
 # Check browser developer tools for frontend errors
-```
 
-### **Performance Optimization**
+Performance Optimization
 
-- **Database Indexing**: Already configured for optimal query performance
-- **Token Management**: Configured to handle rate limits efficiently
-- **Error Recovery**: Robust fallback mechanisms for AI processing
-- **Caching**: Implement Redis for session caching (optional enhancement)
+Database Indexing: Already configured for optimal query performance
 
-### **Security Considerations**
+Token Management: Configured to handle rate limits efficiently
 
-- **Password Hashing**: Uses bcrypt for secure password storage
-- **JWT Authentication**: Secure token-based authentication
-- **Input Validation**: Comprehensive data validation and sanitization
-- **CORS Configuration**: Properly configured for frontend integration
-- **Rate Limiting**: Built-in protection against API abuse
+Error Recovery: Robust fallback mechanisms for AI processing
 
-Your Epistemy backend is now ready for deployment! 🎉
+Caching: Implement Redis for session caching (optional enhancement)
 
+Security Considerations
 
+Password Hashing: Uses bcrypt for secure password storage
+
+JWT Authentication: Secure token-based authentication
+
+Input Validation: Comprehensive data validation and sanitization
+
+CORS Configuration: Properly configured for frontend integration
+
+Rate Limiting: Built-in protection against API abuse
+
+Your BrainBoxAI backend is now ready for deployment! 🎉
